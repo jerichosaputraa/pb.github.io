@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Kumpul Rukun Jelang Ramadhan - RT 006/06</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .bg-pattern {
+            background-image: radial-gradient(#333 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #444; }
+    </style>
+</head>
+
+<body class="bg-pattern">
+
+<!-- ================= NAV ================= -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-white/10 backdrop-blur-md border border-white/20 px-6 py-3 rounded-full flex gap-8 shadow-2xl">
+    <a href="#home"><i class="fas fa-home"></i></a>
+    <a href="#acara"><i class="fas fa-calendar-alt"></i></a>
+    <a href="#kegiatan"><i class="fas fa-list-ul"></i></a>
+    <a href="#lokasi"><i class="fas fa-map-marker-alt"></i></a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="home" class="min-h-screen flex items-center justify-center text-center">
+    <h1 class="font-serif text-6xl">KUMPUL RUKUN<br><span class="italic">JELANG RAMADHAN</span></h1>
+</section>
+
+<!-- ================= AUDIO ================= -->
+<audio id="bgMusic" loop>
+    <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ================= MUSIC BUTTON ================= -->
+<div class="fixed bottom-6 right-6 z-50">
+    <button id="musicToggle"
+        class="w-11 h-11 bg-white text-black rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition">
+        <i id="musicIcon" class="fas fa-music"></i>
+    </button>
+</div>
+
+<script>
+    // AOS
+    AOS.init({ duration: 1000, once: true });
+
+    // ================= MUSIC CONTROLLER =================
+    const music = document.getElementById("bgMusic");
+    const toggleBtn = document.getElementById("musicToggle");
+    const icon = document.getElementById("musicIcon");
+
+    let isPlaying = false;
+
+    toggleBtn.addEventListener("click", () => {
+        if (!isPlaying) {
+            music.play();
+            icon.classList.replace("fa-music", "fa-pause");
+        } else {
+            music.pause();
+            icon.classList.replace("fa-pause", "fa-music");
+        }
+        isPlaying = !isPlaying;
+    });
+
+    // Autoplay setelah interaksi pertama (AMAN browser)
+    document.body.addEventListener("click", () => {
+        if (!isPlaying) {
+            music.play();
+            icon.classList.replace("fa-music", "fa-pause");
+            isPlaying = true;
+        }
+    }, { once: true });
+</script>
+
+</body>
+</html>
